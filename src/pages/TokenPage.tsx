@@ -5,12 +5,13 @@ import TokenInfoCard from '../components/TokenPage/TokenInfoCard';
 import QuickActions from '../components/TokenPage/QuickActions';
 import TransactionHistory from '../components/TokenPage/TransactionHistory';
 import TokenHolders from '../components/TokenPage/TokenHolders';
+import TokenChat from '../components/TokenPage/TokenChat';
 import { TokenDetails } from '../types/token';
 
 const TokenPage: React.FC = () => {
   const { address } = useParams<{ address: string }>();
   const [token, setToken] = useState<TokenDetails | null>(null);
-  const [activeTab, setActiveTab] = useState<'trades' | 'holders'>('trades');
+  const [activeTab, setActiveTab] = useState<'trades' | 'holders' | 'chat'>('trades');
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -158,6 +159,16 @@ const TokenPage: React.FC = () => {
                       : 'text-gray-400 hover:bg-primary-dark/20 hover:text-white'
                   }`}
                 >
+                  Holders
+                </button>
+                <button
+                  onClick={() => setActiveTab('chat')}
+                  className={`w-full rounded-md py-2.5 text-sm font-medium leading-5 transition-colors ${
+                    activeTab === 'chat'
+                      ? 'bg-primary-dark/40 text-white border border-white/20'
+                      : 'text-gray-400 hover:bg-primary-dark/20 hover:text-white'
+                  }`}
+                >
                   Chat
                 </button>
               </div>
@@ -168,10 +179,14 @@ const TokenPage: React.FC = () => {
                   transactions={token.transactions}
                   tokenSymbol={token.symbol}
                 />
+              ) : activeTab === 'chat' ? (
+                <TokenChat tokenAddress={token.address} />
               ) : (
-                <div className="text-center py-8">
-                  <p className="text-gray-400">Chat feature coming soon! 💬</p>
-                </div>
+                <TokenHolders 
+                  holders={token.holders}
+                  tokenSymbol={token.symbol}
+                  creatorAddress={token.creatorAddress}
+                />
               )}
             </div>
           </div>

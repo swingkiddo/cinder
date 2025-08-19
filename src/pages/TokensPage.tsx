@@ -94,10 +94,10 @@ const TokensPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-4">
             🔥 All Tokens
           </h1>
-          <p className="text-white/70 text-lg">
+          <p className="text-text-muted text-lg">
             Explore all tokens burning on the platform
           </p>
         </div>
@@ -112,9 +112,9 @@ const TokensPage: React.FC = () => {
                 placeholder="Search tokens..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-3 pl-10 bg-primary-dark/40 backdrop-blur-sm text-white placeholder-white/50 border border-white/20 rounded-xl focus:border-primary-yellow focus:outline-none transition-colors"
+                className="w-full px-4 py-3 pl-10 bg-dark-secondary backdrop-blur-sm text-text-primary placeholder-text-muted border border-dark-border rounded-xl focus:border-accent-yellow focus:outline-none transition-colors"
               />
-              <svg className="absolute left-3 top-3.5 w-5 h-5 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="absolute left-3 top-3.5 w-5 h-5 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
@@ -128,8 +128,8 @@ const TokensPage: React.FC = () => {
                 onClick={() => setActiveCategory(category)}
                 className={`px-6 py-2 rounded-xl font-medium transition-all ${
                   activeCategory === category
-                    ? 'bg-primary-yellow text-primary-dark'
-                    : 'bg-primary-dark/40 backdrop-blur-sm text-white border border-white/20 hover:border-white/40'
+                    ? 'bg-accent-yellow text-dark-primary'
+                    : 'bg-dark-secondary backdrop-blur-sm text-text-primary border border-dark-border hover:border-accent-gray'
                 }`}
               >
                 {category}
@@ -140,7 +140,7 @@ const TokensPage: React.FC = () => {
 
         {/* Results Count */}
         <div className="mb-6">
-          <p className="text-white/70 text-center">
+          <p className="text-text-muted text-center">
             Found {filteredTokens.length} tokens
           </p>
         </div>
@@ -163,13 +163,13 @@ const TokensPage: React.FC = () => {
         {/* Empty State */}
         {filteredTokens.length === 0 && (
           <div className="text-center py-16">
-            <div className="w-24 h-24 bg-primary-dark/40 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-12 h-12 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-24 h-24 bg-dark-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-12 h-12 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
-            <h3 className="text-white text-xl font-semibold mb-2">No tokens found</h3>
-            <p className="text-white/70">Try adjusting your search parameters</p>
+            <h3 className="text-text-primary text-xl font-semibold mb-2">No tokens found</h3>
+            <p className="text-text-muted">Try adjusting your search parameters</p>
           </div>
         )}
       </div>

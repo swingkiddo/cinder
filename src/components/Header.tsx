@@ -5,41 +5,41 @@ const Header: React.FC = () => {
   const location = useLocation();
 
   return (
-    <header className="bg-primary-dark/20 backdrop-blur-sm border-b border-white/10">
+    <header className="bg-dark-secondary backdrop-blur-sm border-b border-dark-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3">
             <img 
-              src="/images/logo/CINDER_YELLOW.png" 
+              src="/images/logo/CINDER_RED.png" 
               alt="Cinder Logo" 
               className="w-8 h-8 object-contain"
             />
-            <span className="text-white font-bold text-xl">Cinder</span>
+            <span className="text-text-primary font-bold text-xl">Cinder</span>
           </Link>
 
           {/* Navigation */}
           <nav className="hidden md:flex space-x-8">
             <Link
               to="/"
-              className={`text-white hover:text-primary-yellow transition-colors ${
-                location.pathname === '/' ? 'text-primary-yellow' : ''
+              className={`text-text-secondary hover:text-accent-yellow transition-colors ${
+                location.pathname === '/' ? 'text-accent-yellow' : ''
               }`}
             >
               Home
             </Link>
             <Link
               to="/tokens"
-              className={`text-white hover:text-primary-yellow transition-colors ${
-                location.pathname === '/tokens' ? 'text-primary-yellow' : ''
+              className={`text-text-secondary hover:text-accent-yellow transition-colors ${
+                location.pathname === '/tokens' ? 'text-accent-yellow' : ''
               }`}
             >
               Tokens
             </Link>
             <Link
               to="/create"
-              className={`text-white hover:text-primary-yellow transition-colors ${
-                location.pathname === '/create' ? 'text-primary-yellow' : ''
+              className={`text-text-secondary hover:text-accent-yellow transition-colors ${
+                location.pathname === '/create' ? 'text-accent-yellow' : ''
               }`}
             >
               Create
@@ -47,7 +47,7 @@ const Header: React.FC = () => {
           </nav>
 
           {/* Connect Wallet Button */}
-          <button className="bg-white text-primary-dark px-4 py-2 rounded-lg font-medium hover:bg-gray-100 transition-colors">
+          <button className="bg-accent-yellow text-dark-primary px-4 py-2 rounded-lg font-medium hover:bg-primary-yellow transition-colors shadow-lg">
             Connect Fuel Wallet
           </button>
         </div>

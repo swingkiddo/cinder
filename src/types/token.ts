@@ -61,3 +61,29 @@ export interface TokenDetails {
   transactions: Transaction[];
   burnEvents: BurnEvent[];
 }
+
+export interface ChatMessage {
+  id: string;
+  userId: string;
+  username: string;
+  message: string;
+  timestamp: string;
+  userColor: string;
+  isPremium?: boolean;
+  icon?: string;
+}
+
+export interface ChatUser {
+  id: string;
+  username: string;
+  color: string;
+  isPremium?: boolean;
+  icon?: string;
+  isOnline: boolean;
+}
+
+export interface ChatState {
+  messages: ChatMessage[];
+  users: ChatUser[];
+  isConnected: boolean;
+}
